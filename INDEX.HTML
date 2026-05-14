@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dispensary System</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            margin-top:30px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px gray;
+        }
+
+        h1{
+            text-align:center;
+            color:#2c3e50;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            background:#3498db;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#2980b9;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        table, th, td{
+            border:1px solid #ccc;
+        }
+
+        th{
+            background:#3498db;
+            color:white;
+        }
+
+        th, td{
+            padding:10px;
+            text-align:center;
+        }
+
+        .total{
+            margin-top:20px;
+            font-size:20px;
+            font-weight:bold;
+            color:green;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Hospital Dispensary Management System</h1>
+
+    <div class="form-group">
+        <label>Patient Name</label>
+        <input type="text" id="patient">
+    </div>
+
+    <div class="form-group">
+        <label>Medicine Name</label>
+        <input type="text" id="medicine">
+    </div>
+
+    <div class="form-group">
+        <label>Price</label>
+        <input type="number" id="price">
+    </div>
+
+    <div class="form-group">
+        <label>Quantity</label>
+        <input type="number" id="quantity">
+    </div>
+
+    <button onclick="addMedicine()">Add Medicine</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Medicine</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody">
+
+        </tbody>
+    </table>
+
+    <div class="total">
+        Grand Total: ₹<span id="grandTotal">0</span>
+    </div>
+
+</div>
+
+<script>
+
+    let grandTotal = 0;
+
+    function addMedicine(){
+
+        let patient = document.getElementById("patient").value;
+        let medicine = document.getElementById("medicine").value;
+        let price = parseFloat(document.getElementById("price").value);
+        let quantity = parseInt(document.getElementById("quantity").value);
+
+        let total = price * quantity;
+
+        grandTotal += total;
+
+        let row = `
+            <tr>
+                <td>${patient}</td>
+                <td>${medicine}</td>
+                <td>₹${price}</td>
+                <td>${quantity}</td>
+                <td>₹${total}</td>
+            </tr>
+        `;
+
+        document.getElementById("tableBody").innerHTML += row;
+
+        document.getElementById("grandTotal").innerText = grandTotal;
+
+        document.getElementById("patient").value = "";
+        document.getElementById("medicine").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("quantity").value = "";
+
+    }
+
+</script>
+
+</body>
+</html>
